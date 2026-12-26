@@ -19,7 +19,7 @@ with sync_playwright() as p:
     for w, h in ((1280, 860), (820, 1100), (390, 844), (320, 640)):
         page.set_viewport_size(dict(width=w, height=h))
         page.goto(url)
-        page.wait_for_timeout(1800)
+        page.wait_for_timeout(500)
         wide = page.evaluate("document.documentElement.scrollWidth - innerWidth")
         assert wide <= 0, f"sideways scroll at {w}px: {wide}"
         shot(page, f"home-{w}")
@@ -31,12 +31,16 @@ with sync_playwright() as p:
     assert go.all_inner_texts() == ["Start Day 1"] * 2
     def store(yado, soko):
         page.evaluate("([a,b])=>{localStorage.setItem('yado1-v1',a);localStorage.setItem('soko-warehouse-v1',b)}",
-                      [json.dumps(dict(done=yado)), json.dumps(dict(done=soko))])
+                      [json.dumps(dict(done=yado)), json.dumps(dict(done=soko, v=2))])
         page.reload()
         return go.all_inner_texts()
     assert store(3, {"0": True, "2": True}) == ["Continue Day 4", "Continue Day 2"]
-    page.set_viewport_size(dict(width=1280, height=860)); page.wait_for_timeout(1800); shot(page, "progress")
-    assert store(15, {str(i): True for i in range(14)}) == ["Practise again"] * 2
+    page.set_viewport_size(dict(width=1280, height=860)); page.wait_for_timeout(500); shot(page, "progress")
+    assert page.locator(".go").nth(0).get_attribute("href").endswith("#day-4")
+    assert store(15, {str(i): True for i in range(14)}) == ["Open lessons"] * 2
+    # Before version 2, days 13 and 14 of the warehouse course were exams
+    page.evaluate("localStorage.setItem('soko-warehouse-v1',JSON.stringify({done:{0:true,12:true,13:true},step:{}}))"); page.reload()
+    assert page.locator(".days").all_inner_texts()[1] == "1 of 14 lessons done"
     page.evaluate("localStorage.setItem('yado1-v1','broken')"); page.reload()
     assert go.all_inner_texts()[0] == "Start Day 1"
 
@@ -44,7 +48,7 @@ with sync_playwright() as p:
     page.click("#ruby"); page.click("#tab-japan"); page.reload()
     assert page.get_attribute("#ruby", "aria-pressed") == "false"
     assert page.locator("#japan").is_visible() and not page.locator("#abroad").is_visible()
-    page.wait_for_timeout(1500); shot(page, "japan-noruby")
+    page.wait_for_timeout(300); shot(page, "japan-noruby")
     page.focus("#tab-japan"); page.keyboard.press("ArrowRight")
     assert page.locator("#abroad").is_visible()
 
@@ -55,8 +59,8 @@ with sync_playwright() as p:
     # Course links open
     # On the live domain the courses share this storage, so remove the test data first
     page.evaluate("localStorage.clear()")
-    for link in page.eval_on_selector_all(".field", "x=>x.map(a=>a.href)"):
-        r = page.goto(link); assert r.ok, link; print("opens", link, page.title())
+    for link in page.eval_on_selector_all(".ways a", "x=>x.map(a=>a.href)"):
+        page.goto("about:blank"); r = page.goto(link); assert r.ok, link; print("opens", link, page.title())
     assert not errors, errors
     b.close()
 print("All checks passed")

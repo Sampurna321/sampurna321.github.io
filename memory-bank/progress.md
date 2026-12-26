@@ -8,6 +8,8 @@
 - [x] Published on GitHub Pages with "All fields" links in both courses (2026-12-27)
 - [x] Checked progress display on the real domain (2026-12-27)
 
+- [x] Published the new design with links to lessons and mock exams (2026-12-27)
+
 ## In progress
 
 - None

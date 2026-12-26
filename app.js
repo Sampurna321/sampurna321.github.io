@@ -19,23 +19,23 @@ function save() {
 
 // Each course keeps its own progress. This page only reads it. Browsers share
 // that data only between pages on the same domain (sampurna321.github.io).
-// Yado saves "done" as a number. Soko saves it as { dayIndex: true }.
+// Both save finished lessons as { dayIndex: true }. Before version 2, Yado saved a
+// number, and Soko used days 13 and 14 for an exam, so those two are not lessons.
 function showProgress() {
-  document.querySelectorAll(".field").forEach((field) => {
-    const total = Number(field.dataset.days);
-    const { done } = read(field.dataset.store);
-    const finished = (i) =>
-      typeof done === "number" ? i < done : Boolean(done?.[i]);
-    const days = Array.from({ length: total }, (_, i) => finished(i));
+  document.querySelectorAll(".line").forEach((line) => {
+    const { done, v } = read(line.dataset.store);
+    const days = Array.from({ length: 14 }, (_, i) =>
+      typeof done === "number" ? i < done : Boolean(done?.[i]) && (v === 2 || i < 12),
+    );
     const count = days.filter(Boolean).length;
-    if (!count) return;
-    field.querySelector(".days").innerHTML =
-      `${count} of ${total} days done` +
-      `<span class="bar"><span style="width:${(count / total) * 100}%"></span></span>`;
-    field.querySelector(".go").textContent =
-      count === total
-        ? "Practise again"
-        : `Continue Day ${days.indexOf(false) + 1}`;
+    const next = days.indexOf(false) + 1;
+    line.querySelectorAll(".stops li").forEach((stop, i) => {
+      stop.className = days[i] ? "done" : count && i === next - 1 ? "next" : "";
+    });
+    line.querySelector(".days").textContent = count ? `${count} of 14 lessons done` : "14 lessons";
+    const go = line.querySelector(".go");
+    go.textContent = !count ? "Start Day 1" : next ? `Continue Day ${next}` : "Open lessons";
+    go.hash = count && next ? "day-" + next : "";
   });
 }
 // pageshow also runs when a student comes back with the Back button.

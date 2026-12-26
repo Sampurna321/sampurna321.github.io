@@ -8,26 +8,26 @@
       name="description"
       content="Choose your field and practise for the Specified Skilled Worker (i) skills exam in Japanese and English."
     />
-    <meta name="theme-color" content="#edf3ee" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Figtree:wght@400;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <a class="skip" href="#fields">Skip to the fields</a>
-    <header class="wrap">
+    <header><div class="wrap top">
       <a class="logo" href="./"
         ><img src="icon.svg" width="42" height="42" alt="" />Machi</a
       >
       <button id="ruby" type="button" aria-pressed="true" lang="ja" hidden>
-        ふりがな<i></i>
+        ふりがな
       </button>
-    </header>
+    </div></header>
 
     <main>
       <section class="wrap intro">
@@ -40,7 +40,7 @@
           <span class="h1-en">Which field do you want to study?</span>
         </h1>
         <p>
-          Daily lessons and mock exams for the
+          Two weeks of lessons and mock exams you can take at any time, for the
           <span class="term" lang="ja"
             ><ruby>特定<rt>とくてい</rt></ruby
             ><ruby>技能<rt>ぎのう</rt></ruby
@@ -48,64 +48,37 @@
           >
           skills tests, in Japanese and English.
         </p>
+        <p>Every field works the same way: read, learn the words, practice, then try a mock exam.</p>
       </section>
 
-      <!-- To add a website: copy one <a class="field"> block. README.md explains each part. -->
-      <section class="wrap fields" id="fields" aria-label="Fields">
-        <a
-          class="field accommodation"
-          href="https://sampurna321.github.io/ssw-accommodation/"
-          data-store="yado1-v1"
-          data-days="15"
-        >
-          <span class="art"
-            ><img src="accommodation.svg" width="680" height="320" alt=""
-          /></span>
-          <span class="body">
-            <span class="name">
-              <span lang="ja"
-                ><ruby>宿泊<rt>しゅくはく</rt></ruby></span
-              >
-              <span>Accommodation</span>
-            </span>
-            <span class="about"
-              >Work at hotels and ryokan: front desk, guest service, restaurant
-              and safety.</span
-            >
-            <span class="foot">
-              <span class="days">15 days</span>
-              <span class="go">Start Day 1</span>
-            </span>
-          </span>
-        </a>
-
-        <a
-          class="field warehouse"
-          href="https://sampurna321.github.io/ssw-warehouse/"
-          data-store="soko-warehouse-v1"
-          data-days="14"
-        >
-          <span class="art"
-            ><img src="warehouse.svg" width="680" height="320" alt=""
-          /></span>
-          <span class="body">
-            <span class="name">
-              <span lang="ja"
-                ><ruby>物流<rt>ぶつりゅう</rt></ruby
-                ><ruby>倉庫<rt>そうこ</rt></ruby></span
-              >
-              <span>Warehouse logistics</span>
-            </span>
-            <span class="about"
-              >Work in warehouses: receiving, storing, picking and shipping
-              goods safely.</span
-            >
-            <span class="foot">
-              <span class="days">14 days</span>
-              <span class="go">Start Day 1</span>
-            </span>
-          </span>
-        </a>
+      <!-- To add a website: copy one <article class="line"> block. README.md explains each part. -->
+      <section class="wrap lines" id="fields" aria-label="Fields">
+        <article class="line green" data-store="yado1-v1">
+          <img src="accommodation.svg" width="680" height="320" alt="" />
+          <div class="name">
+            <i class="ring" aria-hidden="true">Y</i>
+            <h2><span lang="ja"><ruby>宿泊<rt>しゅくはく</rt></ruby></span><span>Accommodation</span></h2>
+          </div>
+          <div class="band"><ol class="stops" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p class="days">14 lessons</p></div>
+          <p class="about">Work at hotels and ryokan: front desk, guest service, restaurant and safety.</p>
+          <p class="ways">
+            <a class="go" href="https://sampurna321.github.io/ssw-accommodation/">Start Day 1</a>
+            <a class="exam" href="https://sampurna321.github.io/ssw-accommodation/#exams">10 mock exams</a>
+          </p>
+        </article>
+        <article class="line blue" data-store="soko-warehouse-v1">
+          <img src="warehouse.svg" width="680" height="320" alt="" />
+          <div class="name">
+            <i class="ring" aria-hidden="true">S</i>
+            <h2><span lang="ja"><ruby>物流<rt>ぶつりゅう</rt></ruby><ruby>倉庫<rt>そうこ</rt></ruby></span><span>Warehouse logistics</span></h2>
+          </div>
+          <div class="band"><ol class="stops" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p class="days">14 lessons</p></div>
+          <p class="about">Work in warehouses: receiving, storing, picking and shipping goods safely.</p>
+          <p class="ways">
+            <a class="go" href="https://sampurna321.github.io/ssw-warehouse/">Start Day 1</a>
+            <a class="exam" href="https://sampurna321.github.io/ssw-warehouse/#exams">11 mock exams</a>
+          </p>
+        </article>
       </section>
       <p class="wrap more">Other fields are not ready yet. They will open here.</p>
 
@@ -242,10 +215,10 @@
       </section>
     </main>
 
-    <footer class="wrap">
+    <footer><div class="wrap">
       Independent practice site, not run by the government or the exam
       organisers. Your progress is saved only in this browser.
-    </footer>
-    <script src="app.js"></script>
+    </div></footer>
+    <script src="app.js?v=2"></script>
   </body>
 </html>

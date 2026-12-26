@@ -17,15 +17,25 @@ python verify.py
 
 Open http://localhost:8321/. No build step. `verify.py` needs Playwright and Chrome.
 
+## The pattern for every field
+
+| Step | What the student does | Contents |
+| --- | --- | --- |
+| 1. Read | Understands the work | A two-part story and 7 or more key ideas per day |
+| 2. Words | Learns the vocabulary | Word list and flashcards |
+| 3. Practice | Uses the ideas | At least 20 questions per day, work situations first, then words. Answer and reason after each one |
+| 4. Mock exam | Checks readiness | 10 exams with 36 different questions each. Theory and practical parts, and the pass mark of the real exam |
+
+There are 14 days. Everything is open from the start, wrong answers are saved in Mistakes, and they link back to the reading. For a new field, copy `app.js`, `style.css`, `furigana.py`, `test.js` and `verify.py` from a course, write a new `site.js`, `index.html`, `build.py` and content, and run both tests.
+
 ## Add a new field
 
-1. In `index.html`, copy one `<a class="field ...">` block and change:
-   - `href`: address of the new course
+1. In `index.html`, copy one `<article class="line ...">` block and change:
+   - both `href`s: address of the new course, and the same address with `#exams`
    - `data-store`: the localStorage key the course saves its progress in
-   - `data-days`: number of days in the course
-   - picture, Japanese name with furigana, English name and description
-2. In `style.css`, add colours for the new class next to `.accommodation` and `.warehouse`.
-3. The course must save `done` as a number of finished days or as `{ "0": true }`. Otherwise update `showProgress` in `app.js`.
+   - picture, line letter, Japanese name with furigana, English name and description
+2. In `style.css`, add colours for the new class next to `.green` and `.blue`.
+3. The course must have 14 lessons and save `done` as `{ "0": true }` with `v: 2`. The easiest way is to use the same `app.js` as the other courses. Otherwise update `showProgress` in `app.js`.
 4. Update the counts in `verify.py` and run it.
 
 Progress shows only when the home page is on the same domain as the courses (`sampurna321.github.io`). It cannot show on localhost.

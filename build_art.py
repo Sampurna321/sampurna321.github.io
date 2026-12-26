@@ -1,11 +1,9 @@
-"""Draws warehouse.svg. The forklift comes from the Soko course so both sites match."""
+"""Draws warehouse.svg. Sōko uses a copy of it as art.svg."""
 from pathlib import Path
 import re
 
 here = Path(__file__).resolve().parent
-course = (here.parent / "倉庫" / "1号" / "index.html").read_text(encoding="utf8")
-art = re.search(r"<template id=art><svg[^>]*>(.*?)</svg>", course, re.S).group(1)
-art = art.split("/>", 2)[2]  # drop the round backdrop and the floor line
+art = (here / "forklift.txt").read_text(encoding="utf8")
 
 def box(x, y, w, h, c):
     m = x + w / 2

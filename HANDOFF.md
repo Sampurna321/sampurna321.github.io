@@ -3,7 +3,7 @@
 ## Right now
 
 - **Date:** 2026-12-27
-- **Current task:** None. The home page and the return links are live.
+- **Current task:** None. The redesign (station-sign style, separate lesson and mock exam buttons) is published.
 - **Exact next step:** Confirm the April 2027 visa changes with the Immigration Services Agency. Add the next field when the user has built it (see README.md).
 
 ## Task table
@@ -19,7 +19,7 @@
 
 - Use the repository name `sampurna321.github.io` because it gives the short root address and shares saved progress with the courses. If the name changes, update the link in both courses.
 - "Machi" (町, town) is a working name that matches Yado and Sōko. The user has not confirmed it.
-- `accommodation.svg` is a copy of `inn.svg` from Yado. `build_art.py` draws `warehouse.svg` with the Sōko forklift.
+- `accommodation.svg` is a copy of `inn.svg` from Yado. `build_art.py` draws `warehouse.svg` with the forklift in `forklift.txt`. Sōko has a copy as `art.svg`.
 
 ## Open questions
 
