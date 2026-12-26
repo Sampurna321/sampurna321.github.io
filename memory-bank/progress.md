@@ -24,3 +24,5 @@
 ## Known bugs / problems
 
 - None known. Progress does not show on localhost, by design.
+
+2026-12-27: Dark mode and design update published.

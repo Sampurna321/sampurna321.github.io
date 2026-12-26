@@ -9,6 +9,11 @@
       content="Choose your field and practise for the Specified Skilled Worker (i) skills exam in Japanese and English."
     />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Dark or light before the first paint: the student's choice, or the setting of the device.
+      try { var t = localStorage.getItem("machi-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +21,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Figtree:wght@400;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
   </head>
   <body>
     <a class="skip" href="#fields">Skip to the fields</a>
@@ -24,9 +29,10 @@
       <a class="logo" href="./"
         ><img src="icon.svg" width="42" height="42" alt="" />Machi</a
       >
-      <button id="ruby" type="button" aria-pressed="true" lang="ja" hidden>
-        ふりがな
-      </button>
+      <div class="tools">
+        <button id="ruby" type="button" aria-pressed="true" lang="ja" hidden>ふりがな</button>
+        <button type="button" id="theme" hidden aria-label="Dark mode" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+      </div>
     </div></header>
 
     <main>
@@ -219,6 +225,6 @@
       Independent practice site, not run by the government or the exam
       organisers. Your progress is saved only in this browser.
     </div></footer>
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

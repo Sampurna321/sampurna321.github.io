@@ -52,6 +52,14 @@ with sync_playwright() as p:
     page.focus("#tab-japan"); page.keyboard.press("ArrowRight")
     assert page.locator("#abroad").is_visible()
 
+    # Dark mode follows the device; a choice is remembered
+    theme = lambda: page.evaluate("document.documentElement.dataset.theme")
+    page.emulate_media(color_scheme="dark"); page.reload(); assert theme() == "dark"
+    page.set_viewport_size(dict(width=390, height=844)); page.wait_for_timeout(300); shot(page, "dark")
+    page.click("#theme"); page.reload(); assert theme() == "light"
+    page.emulate_media(color_scheme="light"); page.click("#theme"); assert theme() == "dark"
+    page.click("#theme"); page.set_viewport_size(dict(width=1280, height=860))
+
     # Without JavaScript everything can still be read
     q = b.new_context(java_script_enabled=False).new_page(); q.goto(url)
     assert q.locator("#japan").is_visible() and q.locator("#abroad").is_visible()

@@ -25,3 +25,7 @@
 
 - Which fields come next?
 - April 2027 visa changes were checked in secondary sources only. Confirm with the Immigration Services Agency, then review the visa steps in April 2027.
+
+## Design update • 2026-12-27
+
+Dark mode (shared choice `machi-theme`), shorter intro on phones and quieter exam buttons. Published on 2026-12-27 together with both courses.

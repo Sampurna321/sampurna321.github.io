@@ -55,6 +55,35 @@ ruby.onclick = () => {
 };
 showRuby();
 
+// Dark mode follows the device until the student chooses. The courses use the same saved choice.
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const root = document.documentElement;
+function showTheme() {
+  $("#theme").setAttribute("aria-pressed", root.dataset.theme === "dark");
+  $("meta[name=theme-color]").content = root.dataset.theme === "dark" ? "#1a2127" : "#ffffff";
+}
+function paint() {
+  let own = null;
+  try {
+    own = localStorage.getItem("machi-theme");
+  } catch {}
+  root.dataset.theme = own || (dark.matches ? "dark" : "light");
+  showTheme();
+}
+$("#theme").hidden = false;
+$("#theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    if ((root.dataset.theme === "dark") === dark.matches) localStorage.removeItem("machi-theme");
+    else localStorage.setItem("machi-theme", root.dataset.theme);
+  } catch {}
+  showTheme();
+};
+dark.addEventListener("change", paint);
+addEventListener("storage", paint);
+addEventListener("pageshow", paint);
+paint();
+
 const tabs = [...document.querySelectorAll("[role=tab]")];
 function choose(tab) {
   tabs.forEach((t) => {
