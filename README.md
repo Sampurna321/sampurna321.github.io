@@ -26,7 +26,7 @@ Open http://localhost:8321/. No build step. `verify.py` needs Playwright and Chr
 | 3. Practice | Uses the ideas | At least 20 questions per day, work situations first, then words. Answer and reason after each one |
 | 4. Mock exam | Checks readiness | 10 exams with 36 different questions each. Theory and practical parts, and the pass mark of the real exam |
 
-There are 14 days. Everything is open from the start, wrong answers are saved in Mistakes, and they link back to the reading. For a new field, copy `app.js`, `style.css`, `furigana.py`, `test.js` and `verify.py` from a course, write a new `site.js`, `index.html`, `build.py` and content, and run both tests.
+There are 14 days. Everything is open from the start, wrong answers are saved in Review and come back on later days, and they link back to the reading. For a new field, copy `app.js`, `style.css`, `furigana.py`, `readings.txt`, `sw.js`, `test.js` and `verify.py` from a course, write a new `site.js`, `index.html`, `manifest.json`, `build.py` and content, and run both tests.
 
 ## Add a new field
 

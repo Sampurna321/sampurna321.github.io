@@ -3,7 +3,7 @@
 ## Right now
 
 - **Date:** 2026-12-27
-- **Current task:** None. The redesign (station-sign style, separate lesson and mock exam buttons) is published.
+- **Current task:** The redesign is published. New versions of both courses (listening, spaced review, offline use, corrected furigana) are published too.
 - **Exact next step:** Confirm the April 2027 visa changes with the Immigration Services Agency. Add the next field when the user has built it (see README.md).
 
 ## Task table

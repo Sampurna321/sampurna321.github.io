@@ -8,3 +8,5 @@
   2. Add the next field when it is ready.
 - **Watch out for:** Pushing to main changes the live site.
 - **Rule from the user:** every field uses the same pattern: Read, Words, Practice, Mock exam. See README.md.
+
+- **Courses:** new versions of both courses were published on 2026-12-27. See HANDOFF.md in 宿泊/1号.

@@ -10,6 +10,8 @@
 
 - [x] Published the new design with links to lessons and mock exams (2026-12-27)
 
+- [x] Published the new versions of both courses (2026-12-27)
+
 ## In progress
 
 - None
