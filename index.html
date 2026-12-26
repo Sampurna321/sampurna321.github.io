@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Machi · 特定技能1号 exam practice</title>
+    <meta
+      name="description"
+      content="Choose your field and practise for the Specified Skilled Worker (i) skills exam in Japanese and English."
+    />
+    <meta name="theme-color" content="#edf3ee" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#fields">Skip to the fields</a>
+    <header class="wrap">
+      <a class="logo" href="./"
+        ><img src="icon.svg" width="42" height="42" alt="" />Machi</a
+      >
+      <button id="ruby" type="button" aria-pressed="true" lang="ja" hidden>
+        ふりがな<i></i>
+      </button>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <h1>
+          <span lang="ja"
+            >どの<ruby>分野<rt>ぶんや</rt></ruby
+            >を<wbr /><ruby>勉強<rt>べんきょう</rt></ruby
+            >しますか。</span
+          >
+          <span class="h1-en">Which field do you want to study?</span>
+        </h1>
+        <p>
+          Daily lessons and mock exams for the
+          <span class="term" lang="ja"
+            ><ruby>特定<rt>とくてい</rt></ruby
+            ><ruby>技能<rt>ぎのう</rt></ruby
+            >1<ruby>号<rt>ごう</rt></ruby></span
+          >
+          skills tests, in Japanese and English.
+        </p>
+      </section>
+
+      <!-- To add a website: copy one <a class="field"> block. README.md explains each part. -->
+      <section class="wrap fields" id="fields" aria-label="Fields">
+        <a
+          class="field accommodation"
+          href="https://sampurna321.github.io/ssw-accommodation/"
+          data-store="yado1-v1"
+          data-days="15"
+        >
+          <span class="art"
+            ><img src="accommodation.svg" width="680" height="320" alt=""
+          /></span>
+          <span class="body">
+            <span class="name">
+              <span lang="ja"
+                ><ruby>宿泊<rt>しゅくはく</rt></ruby></span
+              >
+              <span>Accommodation</span>
+            </span>
+            <span class="about"
+              >Work at hotels and ryokan: front desk, guest service, restaurant
+              and safety.</span
+            >
+            <span class="foot">
+              <span class="days">15 days</span>
+              <span class="go">Start Day 1</span>
+            </span>
+          </span>
+        </a>
+
+        <a
+          class="field warehouse"
+          href="https://sampurna321.github.io/ssw-warehouse/"
+          data-store="soko-warehouse-v1"
+          data-days="14"
+        >
+          <span class="art"
+            ><img src="warehouse.svg" width="680" height="320" alt=""
+          /></span>
+          <span class="body">
+            <span class="name">
+              <span lang="ja"
+                ><ruby>物流<rt>ぶつりゅう</rt></ruby
+                ><ruby>倉庫<rt>そうこ</rt></ruby></span
+              >
+              <span>Warehouse logistics</span>
+            </span>
+            <span class="about"
+              >Work in warehouses: receiving, storing, picking and shipping
+              goods safely.</span
+            >
+            <span class="foot">
+              <span class="days">14 days</span>
+              <span class="go">Start Day 1</span>
+            </span>
+          </span>
+        </a>
+      </section>
+      <p class="wrap more">Other fields are not ready yet. They will open here.</p>
+
+      <section class="path" aria-labelledby="path-title">
+        <div class="wrap">
+          <h2 id="path-title">
+            <span lang="ja"
+              ><ruby>特定<rt>とくてい</rt></ruby
+              ><ruby>技能<rt>ぎのう</rt></ruby
+              >までの<ruby>流<rt>なが</rt></ruby
+              >れ</span
+            >
+            <span>From study to the visa</span>
+          </h2>
+
+          <div class="switch" role="tablist" aria-label="Where are you now?" hidden>
+            <button type="button" role="tab" id="tab-abroad" aria-controls="abroad">
+              I live outside Japan
+            </button>
+            <button type="button" role="tab" id="tab-japan" aria-controls="japan">
+              I am already in Japan
+            </button>
+          </div>
+
+          <div class="route" id="abroad" aria-labelledby="tab-abroad">
+            <h3>I live outside Japan</h3>
+            <ol>
+              <li>
+                <b>Pass a Japanese test</b>
+                <span>Most fields accept JFT-Basic or JLPT N4.</span>
+              </li>
+              <li>
+                <b>Pass the skills test</b>
+                <span
+                  >Take the test for your field. Check which countries hold
+                  it.</span
+                >
+              </li>
+              <li>
+                <b>Sign a job contract</b>
+                <span>The company must be able to hire in your field.</span>
+              </li>
+              <li>
+                <b>Get your visa</b>
+                <span
+                  >The company usually applies for your
+                  <span lang="ja"
+                    ><ruby>在留<rt>ざいりゅう</rt></ruby
+                    ><ruby>資格<rt>しかく</rt></ruby
+                    ><ruby>認定<rt>にんてい</rt></ruby
+                    ><ruby>証明書<rt>しょうめいしょ</rt></ruby></span
+                  >
+                  (Certificate of Eligibility). Then you apply at the Japanese
+                  embassy.</span
+                >
+              </li>
+            </ol>
+          </div>
+
+          <div class="route" id="japan" aria-labelledby="tab-japan">
+            <h3>I am already in Japan</h3>
+            <ol>
+              <li>
+                <b>Check your status</b>
+                <span
+                  >You need a valid status of residence to take the skills test in
+                  Japan. Bring your
+                  <span lang="ja"
+                    ><ruby>在留<rt>ざいりゅう</rt></ruby
+                    >カード</span
+                  >.</span
+                >
+              </li>
+              <li>
+                <b>Pass both tests</b>
+                <span
+                  >A Japanese test and the skills test. Former technical interns
+                  may not need them.</span
+                >
+              </li>
+              <li>
+                <b>Sign a job contract</b>
+                <span>The company must be able to hire in your field.</span>
+              </li>
+              <li>
+                <b>Change your status</b>
+                <span
+                  >Apply for
+                  <span lang="ja"
+                    ><ruby>在留<rt>ざいりゅう</rt></ruby
+                    ><ruby>資格<rt>しかく</rt></ruby
+                    ><ruby>変更<rt>へんこう</rt></ruby></span
+                  >
+                  before your current stay ends. Wait for approval before you
+                  start the new job.</span
+                >
+              </li>
+            </ol>
+          </div>
+
+          <div class="official">
+            <p>
+              <b>Check the official rules before you apply.</b> Some rules change
+              in April 2027, and passing the tests does not guarantee a visa.
+              Warehouse companies are planned to start hiring in April 2027.
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.ssw.go.jp/en/">Specified Skilled Worker guide</a>
+              </li>
+              <li>
+                <a href="https://www.moj.go.jp/isa/applications/ssw/index.html"
+                  >Immigration Services Agency <span lang="ja">(日本語)</span></a
+                >
+              </li>
+              <li>
+                <a href="https://www.jpf.go.jp/jft-basic/e/index.html"
+                  >JFT-Basic Japanese test</a
+                >
+              </li>
+              <li>
+                <a href="https://caipt.or.jp/tokuteiginou/"
+                  >Accommodation exam <span lang="ja">(日本語)</span></a
+                >
+              </li>
+              <li>
+                <a href="https://sswt-portal.classnk.or.jp/"
+                  >Warehouse exam <span lang="ja">(日本語)</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      Independent practice site, not run by the government or the exam
+      organisers. Your progress is saved only in this browser.
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
