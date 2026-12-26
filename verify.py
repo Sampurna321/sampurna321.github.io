@@ -53,6 +53,8 @@ with sync_playwright() as p:
     assert q.locator("#japan").is_visible() and q.locator("#abroad").is_visible()
 
     # Course links open
+    # On the live domain the courses share this storage, so remove the test data first
+    page.evaluate("localStorage.clear()")
     for link in page.eval_on_selector_all(".field", "x=>x.map(a=>a.href)"):
         r = page.goto(link); assert r.ok, link; print("opens", link, page.title())
     assert not errors, errors

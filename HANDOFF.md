@@ -3,8 +3,8 @@
 ## Right now
 
 - **Date:** 2026-12-27
-- **Current task:** Home page is built and tested on this PC. It is not published.
-- **Exact next step:** After the user agrees, create the public repository `sampurna321.github.io`, push this folder and turn on GitHub Pages. Check https://sampurna321.github.io/ first, then commit and push the "All fields" link in both courses.
+- **Current task:** None. The home page and the return links are live.
+- **Exact next step:** Confirm the April 2027 visa changes with the Immigration Services Agency. Add the next field when the user has built it (see README.md).
 
 ## Task table
 
@@ -12,8 +12,8 @@
 | ---- | ------ | ----- |
 | Build home page | Done | verify.py passes |
 | Download warehouse code to `倉庫/1号` | Done | Cloned from GitHub |
-| "All fields" link in both courses | In progress | Edited locally, uncommitted. The link gives a 404 until the home page is live |
-| Publish | Todo | Needs the user's OK |
+| "All fields" link in both courses | Done | Live in both courses |
+| Publish | Done | https://sampurna321.github.io/ from main at root. Pushing to main updates the site |
 
 ## Decisions made (and why)
 
